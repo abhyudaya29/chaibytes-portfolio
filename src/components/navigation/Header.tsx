@@ -1,9 +1,11 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import { Search, Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
+import { navLogoOpacity } from "@/lib/motion";
+import Wordmark from "@/components/hero/logo/Wordmark";
+import { CupImage, LockupFrame } from "@/components/hero/logo/Lockup";
 
 interface HeaderProps {
   onSearchClick: () => void;
@@ -54,35 +56,24 @@ export default function Header({ onSearchClick }: HeaderProps) {
   }, []);
 
   return (
-    <header className="fixed top-4 left-0 right-0 z-50 w-full px-4 sm:px-6 select-none pointer-events-none">
+    <header className="light fixed top-4 left-0 right-0 z-50 w-full px-4 sm:px-6 select-none pointer-events-none">
       <div
         className={`max-w-7xl mx-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border flex items-center justify-between transition-all duration-300 pointer-events-auto ${
           scrolled
-            ? "bg-bg-card/90 backdrop-blur-md border-border-custom shadow-lg"
-            : "bg-bg-card/60 backdrop-blur-sm border-border-custom/50 shadow-sm"
+            ? "bg-[#ecdcc6] border-[#541b04]/20 shadow-sm"
+            : "bg-[#ecdcc6]/90 border-[#541b04]/10"
         }`}
       >
-        {/* Left: Brand Logo with new Cup & Code Mark */}
-        <a href="#hero" className="flex items-center gap-3 group select-none">
-          <div className="relative w-9 h-9 rounded-xl overflow-hidden bg-bg-elevated border border-border-custom flex items-center justify-center p-1 group-hover:border-accent-primary transition-colors duration-300 shadow-sm">
-            <Image
-              src="/brand/logo-icon.png"
-              alt="ChaiBytes Logo Icon"
-              width={36}
-              height={36}
-              className="object-contain w-full h-full"
-              priority
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-heading font-extrabold tracking-tight text-base text-text-primary leading-none flex items-center gap-1 group-hover:text-accent-primary transition-colors duration-300">
-              <span>Chai</span>
-              <span className="text-accent-primary font-mono font-medium">Bytes</span>
-            </span>
-            <span className="text-[10px] font-mono text-text-secondary tracking-widest uppercase">
-              AI Studio
-            </span>
-          </div>
+        {/* Left: brand lockup. The hero logo lands here, then this takes over. */}
+        <a
+          id="nav-logo-slot"
+          href="#hero"
+          aria-label="ChaiBytes home"
+          className="block shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#541b04] [--h:2.25rem]"
+        >
+          <motion.div style={{ opacity: navLogoOpacity }}>
+            <LockupFrame cup={<CupImage sizes="40px" />} word={<Wordmark />} />
+          </motion.div>
         </a>
 
         {/* Center: Desktop Navigation links */}

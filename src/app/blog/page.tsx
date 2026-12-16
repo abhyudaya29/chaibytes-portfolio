@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import React from "react";
 import { getAllPosts } from "@/lib/blog";
-import NoiseBg from "@/components/shared/NoiseBg";
-import CustomCursor from "@/components/shared/CustomCursor";
 import { ArrowLeft, Calendar, Clock, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -58,10 +56,8 @@ export default async function BlogPage() {
   return (
     <div className="relative min-h-screen bg-bg-base text-text-primary selection:bg-accent-primary selection:text-text-primary overflow-x-hidden font-body py-12 px-6 sm:px-12 md:px-24">
         {/* Procedural background noise overlay */}
-        <NoiseBg />
 
         {/* Hardware accelerated physics-based custom cursor */}
-        <CustomCursor />
         
         <script
           type="application/ld+json"

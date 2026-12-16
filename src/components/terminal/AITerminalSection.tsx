@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Terminal as TerminalIcon, Play, RefreshCw, ZoomIn, ZoomOut, Maximize2, Quote, CheckCircle2 } from "lucide-react";
 import { TERMINAL_SEQUENCES } from "@/lib/constants";
 import SectionLabel from "../shared/SectionLabel";
-import AmbientOrb from "../shared/AmbientOrb";
 
 // Node database definitions for each tab
 const INITIAL_NODES = [
@@ -252,7 +251,6 @@ export default function AITerminalSection() {
 
   return (
     <section id="workflow" className="relative min-h-screen py-24 px-6 sm:px-12 md:px-24 bg-bg-base overflow-hidden">
-      <AmbientOrb className="top-1/4 left-1/4 bg-accent-primary/5" duration={18} />
 
       <div className="relative max-w-4xl mx-auto z-10 flex flex-col gap-12">
         {/* Section Header */}

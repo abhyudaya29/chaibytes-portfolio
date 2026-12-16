@@ -4,7 +4,6 @@ import Image from "next/image";
 import { Monitor, Server, Brain, Database, Terminal, Cpu, Codepen, Layers, Codepen as TsIcon } from "lucide-react";
 import { SKILLS_DATA } from "@/lib/constants";
 import SectionLabel from "../shared/SectionLabel";
-import AmbientOrb from "../shared/AmbientOrb";
 
 // Map category icons from string key to Lucide Components
 const ICON_MAP: Record<string, React.ReactNode> = {
@@ -45,8 +44,6 @@ export default function SkillsSection() {
       className="relative min-h-screen py-24 px-6 sm:px-12 md:px-24 bg-bg-base overflow-hidden"
     >
       {/* Background ambient orbs */}
-      <AmbientOrb className="-top-24 -right-24 bg-accent-hover/10" duration={20} />
-      <AmbientOrb className="-bottom-24 -left-24 bg-accent-deep/10" duration={22} delay={3} />
 
       <div className="relative max-w-7xl mx-auto z-10 flex flex-col gap-16">
         

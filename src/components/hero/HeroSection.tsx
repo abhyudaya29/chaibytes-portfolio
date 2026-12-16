@@ -1,259 +1,176 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Sparkles, Terminal, Cpu, Flame, Coffee, Bot, Zap } from "lucide-react";
-import { HERO_TITLES, PERSONAL_INFO } from "@/lib/constants";
-import SectionLabel from "../shared/SectionLabel";
-import { Spotlight } from "../ui/spotlight";
-import { BackgroundBeams } from "../ui/background-beams";
-import { ButtonMovingBorder } from "../ui/moving-border";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  animate,
+  motion,
+  transform,
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { DURATION, EASE, navLogoOpacity } from "@/lib/motion";
+import MagneticLink from "@/components/ui/MagneticLink";
+import VantaBackground from "./VantaBackground";
+import Wordmark from "./logo/Wordmark";
+import { CupImage, LockupFrame } from "./logo/Lockup";
+
+const HANDOFF_FROM = 0.9;
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const SIZES = "(min-width: 768px) 25vw, 30vw";
 
 export default function HeroSection() {
-  const [titleIdx, setTitleIdx] = useState(0);
-
+  // prefers-reduced-motion is read after mount so server and first client render match;
+  // layout differences for it live in CSS (`motion-reduce:`), values below fall back to the static logo.
+  const calm = useMotionValue(0);
+  const [reduced, setReduced] = useState(false);
   useEffect(() => {
-    const interval = setInterval(() => {
-      setTitleIdx((prev) => (prev + 1) % HERO_TITLES.length);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, []);
+    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      calm.set(q.matches ? 1 : 0);
+      setReduced(q.matches);
+    };
+    sync();
+    q.addEventListener("change", sync);
+    return () => q.removeEventListener("change", sync);
+  }, [calm]);
+  const section = useRef<HTMLElement>(null);
+  const lockup = useRef<HTMLDivElement>(null);
+
+  // Scroll progress of the pinned section, smoothed. Lenis scrolls the real window,
+  // so useScroll needs no extra wiring.
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
+  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 32, mass: 0.5 });
+
+  // On load the outline draws itself (0 -> .45); scroll takes over from there.
+  const intro = useMotionValue(0);
+  useEffect(() => {
+    if (reduced) return;
+    const c = animate(intro, 0.45, { duration: DURATION.cinematic * 1.4, ease: EASE, delay: 0.15 });
+    return () => c.stop();
+  }, [intro, reduced]);
+  const draw = useTransform([p, intro, calm], ([s, i, c]: number[]) => (c ? 1 : Math.max(s, i)));
+
+  // Where the header logo slot sits, relative to the pinned lockup.
+  const dx = useMotionValue(0);
+  const dy = useMotionValue(0);
+  const endScale = useMotionValue(0.15);
+  useEffect(() => {
+    if (reduced) return;
+    const measure = () => {
+      const slot = document.getElementById("nav-logo-slot");
+      const el = lockup.current;
+      const box = el?.parentElement;
+      if (!slot || !el || !box) return;
+      const r = slot.getBoundingClientRect();
+      // The pinned layer sits at viewport top: 0 when progress reaches 1.
+      // The lockup is centred on the top edge of `box` (-translate-y-1/2).
+      dx.set(r.left + r.width / 2 - (box.offsetLeft + box.offsetWidth / 2));
+      dy.set(r.top + r.height / 2 - box.offsetTop);
+      endScale.set(r.width / el.offsetWidth);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [reduced, dx, dy, endScale]);
+
+  const scale = useTransform([p, endScale, calm], ([v, e, c]: number[]) => (c ? 1 : transform(v, [0, 0.6, 1], [1, 0.62, e])));
+  const x = useTransform([p, dx, calm], ([v, d, c]: number[]) => (c ? 0 : transform(v, [0, 0.6, 1], [0, 0, d])));
+  const y = useTransform([p, dy, calm], ([v, d, c]: number[]) => (c ? 0 : transform(v, [0, 0.6, 1], [0, -24, d])));
+  const rotate = useTransform([p, calm], ([v, c]: number[]) => (c ? 0 : transform(v, [0, 0.5, 1], [0, -2, 0])));
+  const opacity = useTransform([p, calm], ([v, c]: number[]) => (c ? 1 : transform(v, [HANDOFF_FROM, 1], [1, 0])));
+  // The copy scrolls up through the pinned logo, so it dissolves as it goes (done by p = .25)
+  // and stops taking clicks once it is gone.
+  const copyOpacity = useTransform([p, calm], ([v, c]: number[]) => (c ? 1 : transform(v, [0, 0.25], [1, 0])));
+  const copyEvents = useTransform([p, calm], ([v, c]: number[]) => (c || v < 0.2 ? "auto" : "none"));
+  const cupClip = useTransform(draw, [0, 0.45], ["inset(100% 0% 0% 0%)", "inset(0% 0% 0% 0%)"]);
+  const cupScale = useTransform(draw, [0, 0.45], [0.94, 1], { clamp: true });
+
+  // Header logo takes over as the hero lockup lands in its slot.
+  const [handed, setHanded] = useState(false);
+  useIsoLayoutEffect(() => {
+    navLogoOpacity.set(calm.get() ? 1 : transform(p.get(), [HANDOFF_FROM, 1], [0, 1]));
+    return () => navLogoOpacity.set(1);
+  }, [calm, p]);
+  useMotionValueEvent(p, "change", (v) => {
+    if (calm.get()) return;
+    navLogoOpacity.set(transform(v, [HANDOFF_FROM, 1], [0, 1]));
+    setHanded(v >= HANDOFF_FROM);
+  });
+  useEffect(() => {
+    if (reduced) navLogoOpacity.set(1);
+  }, [reduced]);
 
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center pt-32 pb-20 px-6 sm:px-12 md:px-16 overflow-hidden bg-bg-base"
+      ref={section}
+      className="hero-paper relative h-[160svh] text-[#541b04] md:h-[220svh] motion-reduce:h-auto motion-reduce:min-h-svh"
     >
-      {/* Aceternity Spotlight: Warm Chai Glow radiating from top-center */}
-      <Spotlight
-        className="-top-40 left-0 md:left-60 md:-top-20"
-        fill="var(--accent-primary)"
-      />
+      {/* Until the lockup lands, keep the header slot empty, including on the server render. */}
+      {!reduced && !handed && <style>{"#nav-logo-slot{opacity:0!important}"}</style>}
 
-      {/* Subtle procedural background beams with warm grid */}
-      <BackgroundBeams />
-
-      {/* Two-column layout grid */}
-      <div className="relative w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center z-10">
-        
-        {/* Left Column: Hero Typography & Value Prop */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-            },
-          }}
-          className="lg:col-span-7 flex flex-col items-start space-y-6"
-        >
-          {/* Eyebrow Label with Tea/Byte Badge */}
+      {/* Pinned layer: background + logo. Not interactive. */}
+      <div
+        className="pointer-events-none sticky top-0 h-svh overflow-hidden [--h:clamp(72px,min(17svh,36vw),130px)] md:[--h:min(30svh,18vw)] motion-reduce:absolute motion-reduce:inset-0 motion-reduce:h-auto"
+      >
+        <VantaBackground />
+        <div className="absolute inset-x-0 top-[22%] flex justify-center md:top-[31%]">
           <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 15 },
-              visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 200 } },
-            }}
-            className="flex items-center gap-2"
+            ref={lockup}
+            className="-translate-y-1/2 will-change-transform"
+            style={{ x, y, scale, rotate, opacity, transformOrigin: "50% 50%" }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-elevated border border-border-custom text-xs font-mono text-text-secondary shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-accent-primary font-semibold">ChaiBytes</span>
-              <span className="text-border-custom">•</span>
-              <span>Brewing AI Products for Real Business</span>
-            </div>
+            <LockupFrame
+              cup={
+                <motion.div className="absolute inset-0" style={{ clipPath: cupClip, scale: cupScale }}>
+                  <CupImage priority sizes={SIZES} />
+                </motion.div>
+              }
+              word={<Wordmark draw={draw} />}
+            />
           </motion.div>
+        </div>
+      </div>
 
-          {/* Main H1 Heading */}
+      {/* Copy layer: ordinary flow, scrolls away on its own, always readable and clickable. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex h-svh items-end px-6 pb-10 sm:px-12 md:px-16 md:pb-14">
+        <div className="mx-auto w-full max-w-7xl">
           <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 180 } },
-            }}
-            className="relative"
+            className="max-w-3xl"
+            style={{ opacity: copyOpacity, pointerEvents: copyEvents }}
           >
-            <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold font-heading tracking-tight text-text-primary uppercase leading-[1.08]">
-              AI Products Built <br />
-              for <span className="font-editorial italic text-accent-primary font-normal lowercase">Real Business.</span>
+            <p className="font-mono text-xs text-[#6b4e3e] sm:text-sm">
+              ChaiBytes · Brewing AI products for real business
+            </p>
+            <h1 className="mt-3 font-editorial text-[2.4rem] leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">
+              AI products built for <em className="text-[#8e3a12]">real business.</em>
             </h1>
-          </motion.div>
-
-          {/* Rotating Dynamic Title Carousel */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 15 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            className="h-9 sm:h-11 overflow-hidden flex items-center"
-          >
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={titleIdx}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.35, ease: "easeInOut" }}
-                className="text-base sm:text-xl font-mono text-accent-primary font-medium tracking-wide uppercase flex items-center gap-2"
+            <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-[#4a3326] sm:text-lg">
+              ChaiBytes is an AI SaaS product studio building practical AI agents, voice systems,
+              automation platforms, and scalable SaaS products engineered to solve real business problems.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+              <MagneticLink
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[#541b04] px-6 py-3 text-sm font-semibold text-[#ecdcc6] transition-colors duration-[180ms] hover:bg-[#6d2608] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#541b04]"
               >
-                <span className="text-accent-primary/60 font-mono text-sm">brew:</span>
-                <span>{HERO_TITLES[titleIdx]}</span>
-              </motion.span>
-            </AnimatePresence>
-          </motion.div>
-
-          {/* Full Positioning Copy */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            className="text-base sm:text-lg text-text-secondary max-w-xl leading-relaxed font-body"
-          >
-            ChaiBytes is an AI SaaS product studio building practical AI agents, voice systems, automation platforms, and scalable SaaS products engineered to solve real business problems.
-          </motion.p>
-
-          {/* Action CTAs */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            className="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto"
-          >
-            {/* Primary Moving Border CTA */}
-            <a href="#contact" className="w-full sm:w-auto">
-              <ButtonMovingBorder
-                duration={3500}
-                borderRadius="9999px"
-                className="px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider gap-2 font-medium"
+                Brew your product with us
+                <ArrowUpRight className="size-4" aria-hidden />
+              </MagneticLink>
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold underline decoration-[#c4915c] decoration-2 underline-offset-[6px] transition-colors duration-[180ms] hover:text-[#8e3a12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#541b04]"
               >
-                <span>Brew Your Product With Us</span>
-                <ArrowUpRight className="w-4 h-4 text-accent-primary" />
-              </ButtonMovingBorder>
-            </a>
-
-            {/* Secondary Link */}
-            <a
-              href="#projects"
-              className="w-full sm:w-auto px-6 py-3 rounded-full bg-bg-card border border-border-custom hover:border-accent-primary text-text-secondary hover:text-text-primary text-xs font-mono tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 shadow-sm"
-            >
-              <span>Explore Products</span>
-              <span className="text-accent-primary">↓</span>
-            </a>
-          </motion.div>
-
-          {/* Quick Metrics Pills */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 15 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            className="grid grid-cols-3 gap-3 pt-4 border-t border-border-custom/50 w-full max-w-md"
-          >
-            <div>
-              <div className="text-xl sm:text-2xl font-bold font-mono text-text-primary">100k+</div>
-              <div className="text-[11px] font-mono text-text-secondary">AI Calls Handled</div>
-            </div>
-            <div>
-              <div className="text-xl sm:text-2xl font-bold font-mono text-accent-primary">0 to 1</div>
-              <div className="text-[11px] font-mono text-text-secondary">SaaS Engineering</div>
-            </div>
-            <div>
-              <div className="text-xl sm:text-2xl font-bold font-mono text-text-primary">24/7</div>
-              <div className="text-[11px] font-mono text-text-secondary">Autonomous Systems</div>
+                Explore products
+                <ArrowDown className="size-4" aria-hidden />
+              </a>
             </div>
           </motion.div>
-        </motion.div>
-
-        {/* Right Column: Hero Visual Showcase (New Logo Cup + Interactive Code Terminal Card) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-          className="lg:col-span-5 relative flex items-center justify-center"
-        >
-          {/* Ambient Glow */}
-          <div className="absolute inset-0 bg-accent-primary/10 blur-[100px] rounded-full pointer-events-none" />
-
-          {/* Floating Chai Cup Badge & Live System Card */}
-          <div className="relative w-full max-w-md rounded-3xl bg-bg-card border border-border-custom p-6 sm:p-7 shadow-2xl backdrop-blur-md overflow-hidden">
-            
-            {/* Top Bar with Brand Badge */}
-            <div className="flex items-center justify-between pb-5 border-b border-border-custom/60">
-              <div className="flex items-center gap-3">
-                <div className="relative w-11 h-11 rounded-2xl bg-bg-elevated border border-border-custom p-1.5 shadow-sm">
-                  <Image
-                    src="/brand/logo-icon.png"
-                    alt="ChaiBytes Tea Cup Icon"
-                    width={44}
-                    height={44}
-                    className="object-contain w-full h-full"
-                    priority
-                  />
-                </div>
-                <div>
-                  <div className="font-heading font-bold text-sm text-text-primary">
-                    Chai<span className="text-accent-primary">Bytes</span> Engine
-                  </div>
-                  <div className="text-[10px] font-mono text-text-secondary">
-                    status: ready · model: chaibytes-v2
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                Live
-              </div>
-            </div>
-
-            {/* Simulated Agent Execution Terminal */}
-            <div className="mt-5 space-y-3 font-mono text-xs">
-              <div className="p-3.5 rounded-xl bg-bg-elevated/70 border border-border-custom/60 text-text-secondary space-y-1.5">
-                <div className="text-[10px] uppercase tracking-wider text-accent-primary font-bold flex items-center gap-1.5">
-                  <Bot className="w-3.5 h-3.5" />
-                  <span>Pipeline Active</span>
-                </div>
-                <p className="text-text-primary font-medium text-xs">
-                  &gt; Ingesting real-time business voice call &amp; clinic diagnostic queries...
-                </p>
-                <div className="text-[11px] text-text-secondary/80">
-                  Latency: <span className="text-emerald-500 font-semibold">240ms</span> · Accuracy: <span className="text-accent-primary font-semibold">99.4%</span>
-                </div>
-              </div>
-
-              {/* Live Feature Badges */}
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
-                <div className="p-3 rounded-xl bg-bg-elevated/40 border border-border-custom/50 flex items-center gap-2.5">
-                  <Flame className="w-4 h-4 text-accent-primary" />
-                  <div>
-                    <div className="text-[11px] font-bold text-text-primary">Voice Agents</div>
-                    <div className="text-[9px] text-text-secondary">Telecom-grade latency</div>
-                  </div>
-                </div>
-                <div className="p-3 rounded-xl bg-bg-elevated/40 border border-border-custom/50 flex items-center gap-2.5">
-                  <Zap className="w-4 h-4 text-accent-primary" />
-                  <div>
-                    <div className="text-[11px] font-bold text-text-primary">AEO / GEO</div>
-                    <div className="text-[9px] text-text-secondary">LLM engine visibility</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Brand Mark Display */}
-              <div className="mt-4 pt-4 border-t border-border-custom/60 flex items-center justify-between text-[11px] text-text-secondary">
-                <span className="font-editorial italic text-accent-primary text-sm">
-                  Brewing real software
-                </span>
-                <span className="font-mono text-[10px] bg-bg-elevated px-2 py-0.5 rounded border border-border-custom">
-                  v2.4 production
-                </span>
-              </div>
-            </div>
-
-          </div>
-        </motion.div>
-
+        </div>
       </div>
     </section>
   );

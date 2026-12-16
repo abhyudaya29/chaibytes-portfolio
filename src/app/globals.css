@@ -120,6 +120,18 @@
 }
 
 .light {
+  /* Re-resolve the Tailwind colour aliases here, so a .light subtree works inside a dark page. */
+  --color-bg-base: var(--bg-base);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-card: var(--bg-card);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-sand: var(--accent-sand);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-custom: var(--border-custom);
+  --color-glow-custom: var(--glow-custom);
   /* Light Mode: Authentic Chai Paper & Deep Rich Brown (matching official logos #ecdcc6, #541b04, #c4915c) */
   --bg-base: #F8F2EA;        /* Creamy warm chai latte */
   --bg-elevated: #ECDCC6;    /* Exact brand paper beige from official SVG */
@@ -153,7 +165,8 @@ body {
   font-family: var(--font-body), var(--font-sans), sans-serif;
   line-height: 1.75;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would make html/body a scroll container and break position: sticky */
+  overflow-x: clip;
 }
 
 /* Custom Selection style */
@@ -213,4 +226,14 @@ html.lenis {
   background-image: 
     linear-gradient(to right, var(--border-custom) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border-custom) 1px, transparent 1px);
+}
+
+/* Hero paper: flat brand cream with a hairline grid. It is the Vanta fallback
+   (phones, reduced motion, before the WebGL chunk lands). */
+.hero-paper {
+  background-color: #ecdcc6;
+  background-image:
+    linear-gradient(to right, rgba(84, 27, 4, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(84, 27, 4, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
 }

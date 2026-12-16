@@ -16,8 +16,6 @@ import {
   AlertCircle
 } from "lucide-react";
 import Link from "next/link";
-import NoiseBg from "@/components/shared/NoiseBg";
-import CustomCursor from "@/components/shared/CustomCursor";
 import SectionLabel from "@/components/shared/SectionLabel";
 import { SparklesText } from "@/components/ui/sparkles-text";
 import { Highlighter } from "@/components/ui/highlighter";
@@ -101,8 +99,6 @@ export default function TrueSkinProduct() {
     <div className="relative min-h-screen bg-bg-base text-text-primary selection:bg-accent-primary selection:text-text-primary overflow-x-hidden font-body">
       
       {/* Background Noise and Cursor */}
-      <NoiseBg />
-      <CustomCursor />
 
       {/* Floating Header */}
       <header className="sticky top-0 z-50 w-full border-b border-border-custom/20 bg-bg-base/80 backdrop-blur-md">

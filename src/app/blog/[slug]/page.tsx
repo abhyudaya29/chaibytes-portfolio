@@ -5,8 +5,6 @@ import { notFound } from "next/navigation";
 import { getPostBySlug, getAllPosts } from "@/lib/blog";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
-import NoiseBg from "@/components/shared/NoiseBg";
-import CustomCursor from "@/components/shared/CustomCursor";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 
 const options = {
@@ -93,10 +91,8 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
   return (
     <div className="relative min-h-screen bg-bg-base text-text-primary selection:bg-accent-primary selection:text-text-primary overflow-x-hidden font-body py-12 px-6 sm:px-12 md:px-24">
         {/* Procedural background noise overlay */}
-        <NoiseBg />
 
         {/* Hardware accelerated physics-based custom cursor */}
-        <CustomCursor />
 
         <script
           type="application/ld+json"

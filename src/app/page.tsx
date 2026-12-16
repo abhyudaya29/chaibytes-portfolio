@@ -1,10 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import NoiseBg from "@/components/shared/NoiseBg";
-import CustomCursor from "@/components/shared/CustomCursor";
 import CommandPalette from "@/components/command/CommandPalette";
 import Header from "@/components/navigation/Header";
-import FloatingNav from "@/components/navigation/FloatingNav";
 import HeroSection from "@/components/hero/HeroSection";
 import TrustedClients from "@/components/clients/TrustedClients";
 import AboutSection from "@/components/about/AboutSection";
@@ -35,22 +32,17 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-bg-base text-text-primary selection:bg-accent-primary selection:text-white overflow-x-hidden font-body">
+    <div className="relative min-h-screen bg-bg-base text-text-primary selection:bg-accent-primary selection:text-white overflow-x-clip font-body">
       
       {/* Procedural background noise overlay */}
-      <NoiseBg />
 
       {/* Physics-based custom cursor */}
-      <CustomCursor />
 
       {/* Playbook-style command palette (Cmd+K) */}
       <CommandPalette isOpen={isCommandOpen} setIsOpen={setIsCommandOpen} />
 
       {/* Sticky Top Header Navigation */}
       <Header onSearchClick={() => setIsCommandOpen(true)} />
-
-      {/* Dynamic Floating Quick Navigation Dock */}
-      <FloatingNav onSearchClick={() => setIsCommandOpen(true)} />
 
       {/* 1. Hero Section with Aceternity Spotlight & New Logo Showcase */}
       <HeroSection />
