@@ -1,0 +1,24 @@
+[
+ {
+  "shape": "three standalone hero studies",
+  "theme": "custom",
+  "axes": "mid/grotesk-sans/warm; dark/grotesk-sans/chromatic-green; light/roman-serif/chromatic-plum",
+  "hero": "poster with a responsive patch bay; wide Vaidya call trace; TrueSkin editorial spread",
+  "nav": "shared compare links",
+  "footer": "direction notes",
+  "imagery": "Hairline Patch and live TrueSkin intake screenshot",
+  "photos": [],
+  "entry": "creative-directions",
+  "fingerprint": "poster + patch bay / lab headline + full-width trace / masthead + asymmetrical product reproduction",
+  "sections": [
+   "direction selector",
+   "hero",
+   "direction notes"
+  ],
+  "signature": "physical routing, interactive sample workflow, real product intake",
+  "waived": [],
+  "prompt": "Three local ChaiBytes hero prototypes for a direction choice before a full redesign",
+  "date": "2026-12-15",
+  "mode": "build"
+ }
+]

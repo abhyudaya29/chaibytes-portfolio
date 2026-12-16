@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://127.0.0.1:3000/",
+ "root": null,
+ "kind": "software",
+ "category": "AI software product studio",
+ "primary": "Start a project",
+ "rounds": 3,
+ "start": "2026-12-07T23:31:05.820Z",
+ "by": "gate.mjs --start"
+}
