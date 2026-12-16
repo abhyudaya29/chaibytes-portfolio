@@ -108,7 +108,7 @@ export default function HeroSection() {
     <section
       id="hero"
       ref={section}
-      className="hero-paper relative h-[160svh] text-[#541b04] md:h-[220svh] motion-reduce:h-auto motion-reduce:min-h-svh"
+      className="hero-paper relative h-[160svh] text-text-primary md:h-[220svh] motion-reduce:h-auto motion-reduce:min-h-svh"
     >
       {/* Until the lockup lands, keep the header slot empty, including on the server render. */}
       {!reduced && !handed && <style>{"#nav-logo-slot{opacity:0!important}"}</style>}
@@ -143,27 +143,27 @@ export default function HeroSection() {
             className="max-w-3xl"
             style={{ opacity: copyOpacity, pointerEvents: copyEvents }}
           >
-            <p className="font-mono text-xs text-[#6b4e3e] sm:text-sm">
+            <p className="font-mono text-xs text-text-secondary sm:text-sm">
               ChaiBytes · Brewing AI products for real business
             </p>
             <h1 className="mt-3 font-editorial text-[2.4rem] leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">
-              AI products built for <em className="text-[#8e3a12]">real business.</em>
+              AI products built for <em className="text-accent-primary">real business.</em>
             </h1>
-            <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-[#4a3326] sm:text-lg">
+            <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-text-secondary sm:text-lg">
               ChaiBytes is an AI SaaS product studio building practical AI agents, voice systems,
               automation platforms, and scalable SaaS products engineered to solve real business problems.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
               <MagneticLink
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#541b04] px-6 py-3 text-sm font-semibold text-[#ecdcc6] transition-colors duration-[180ms] hover:bg-[#6d2608] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#541b04]"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-accent-primary px-6 py-3 text-sm font-semibold text-bg-base transition-colors duration-[180ms] hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-primary"
               >
                 Brew your product with us
                 <ArrowUpRight className="size-4" aria-hidden />
               </MagneticLink>
               <a
-                href="#projects"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold underline decoration-[#c4915c] decoration-2 underline-offset-[6px] transition-colors duration-[180ms] hover:text-[#8e3a12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#541b04]"
+                href="#work"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap underline decoration-accent-primary decoration-2 underline-offset-[6px] transition-colors duration-[180ms] hover:text-accent-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-primary"
               >
                 Explore products
                 <ArrowDown className="size-4" aria-hidden />

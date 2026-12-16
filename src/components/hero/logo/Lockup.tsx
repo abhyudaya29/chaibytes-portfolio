@@ -9,6 +9,8 @@ const WORD_W = 1.5;
 const GAP = 0.02;
 /** Lockup width / height, both as multiples of the cup height. */
 export const LOCKUP_RATIO = CUP_RATIO + GAP + WORD_W;
+/** The logo always sits on its own brand-cream plate, so it reads the same on light and dark pages. */
+const PLATE_PAD = 0.1;
 
 /**
  * Horizontal lockup: cup art + wordmark. Sized by the CSS custom property
@@ -17,8 +19,14 @@ export const LOCKUP_RATIO = CUP_RATIO + GAP + WORD_W;
 export function LockupFrame({ cup, word }: { cup: ReactNode; word: ReactNode }) {
   return (
     <div
-      className="flex items-center"
-      style={{ height: "var(--h)", width: `calc(var(--h) * ${LOCKUP_RATIO})`, gap: `calc(var(--h) * ${GAP})` }}
+      className="box-border flex items-center bg-[#ecdcc6]"
+      style={{
+        height: `calc(var(--h) * ${1 + PLATE_PAD * 2})`,
+        width: `calc(var(--h) * ${LOCKUP_RATIO + PLATE_PAD * 2})`,
+        padding: `calc(var(--h) * ${PLATE_PAD})`,
+        borderRadius: `calc(var(--h) * 0.2)`,
+        gap: `calc(var(--h) * ${GAP})`,
+      }}
     >
       <div style={{ height: "var(--h)", width: `calc(var(--h) * ${CUP_RATIO})` }} className="relative shrink-0">
         {cup}

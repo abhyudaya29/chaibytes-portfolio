@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { useTheme } from "next-themes";
 
 type VantaEffect = { destroy: () => void };
 
@@ -11,6 +12,7 @@ type VantaEffect = { destroy: () => void };
  */
 export default function VantaBackground() {
   const ref = useRef<HTMLDivElement>(null);
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     const el = ref.current;
@@ -42,7 +44,7 @@ export default function VantaBackground() {
         scale: 1,
         scaleMobile: 1,
         color: 0xc4915c, // brand sand
-        backgroundColor: 0xecdcc6, // brand paper
+        backgroundColor: resolvedTheme === "light" ? 0xecdcc6 : 0x110a06, // brand paper / roast
         points: 7,
         maxDistance: 20,
         spacing: 22,
@@ -77,7 +79,7 @@ export default function VantaBackground() {
       }
       destroy();
     };
-  }, []);
+  }, [resolvedTheme]);
 
   return <div ref={ref} aria-hidden="true" className="absolute inset-0 opacity-70" />;
 }

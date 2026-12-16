@@ -255,7 +255,7 @@ export default function AITerminalSection() {
       <div className="relative max-w-4xl mx-auto z-10 flex flex-col gap-12">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center gap-4 max-w-xl mx-auto">
-          <SectionLabel label="07 / Systems Console" />
+          <SectionLabel label="Lab" />
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading tracking-tight text-text-primary uppercase">
             Systems Console
           </h2>

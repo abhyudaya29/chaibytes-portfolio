@@ -33,73 +33,94 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
   const items = [
     {
       id: "nav-home",
-      title: "Go to Home",
+      title: "Go to home",
       category: "Navigation",
       icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
       action: () => scrollToSection("hero"),
     },
     {
+      id: "nav-services",
+      title: "Go to services",
+      category: "Navigation",
+      icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
+      action: () => scrollToSection("services"),
+    },
+    {
+      id: "nav-work",
+      title: "Go to work",
+      category: "Navigation",
+      icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
+      action: () => scrollToSection("work"),
+    },
+    {
+      id: "nav-process",
+      title: "Go to process",
+      category: "Navigation",
+      icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
+      action: () => scrollToSection("process"),
+    },
+    {
+      id: "nav-engagement",
+      title: "Go to engagement",
+      category: "Navigation",
+      icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
+      action: () => scrollToSection("engagement"),
+    },
+    {
+      id: "nav-stack",
+      title: "Go to tech stack",
+      category: "Navigation",
+      icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
+      action: () => scrollToSection("stack"),
+    },
+    {
       id: "nav-about",
-      title: "Go to About",
+      title: "Go to about",
       category: "Navigation",
       icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
       action: () => scrollToSection("about"),
     },
     {
-      id: "nav-team",
-      title: "Go to Team",
+      id: "nav-faq",
+      title: "Go to FAQ",
       category: "Navigation",
       icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
-      action: () => scrollToSection("team"),
+      action: () => scrollToSection("faq"),
     },
     {
-      id: "nav-projects",
-      title: "Go to Projects",
+      id: "nav-contact",
+      title: "Go to contact",
       category: "Navigation",
       icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
-      action: () => scrollToSection("projects"),
+      action: () => scrollToSection("contact"),
     },
     {
-      id: "nav-skills",
-      title: "Go to Skills",
+      id: "nav-lab",
+      title: "Open the lab",
       category: "Navigation",
       icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
-      action: () => scrollToSection("skills"),
-    },
-    {
-      id: "nav-terminal",
-      title: "Go to AI Showcase",
-      category: "Navigation",
-      icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
-      action: () => scrollToSection("terminal"),
+      action: () => { window.location.href = "/lab"; },
     },
     {
       id: "nav-blog",
-      title: "Go to Blog",
+      title: "Go to blog",
       category: "Navigation",
       icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
       action: () => { window.location.href = "/blog"; },
     },
     {
-      id: "nav-freelance",
-      title: "Go to Freelance",
-      category: "Navigation",
-      icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
-      action: () => scrollToSection("freelance"),
-    },
-    {
       id: "product-vaidya",
-      title: "Launch Vaidya Product Page",
-      category: "Products",
+      title: "Vaidya case study",
+      category: "Work",
       icon: <ExternalLink className="w-3.5 h-3.5 text-accent-primary" />,
       action: () => { window.location.href = "/products/vaidya"; },
     },
     {
-      id: "nav-contact",
-      title: "Go to Contact",
-      category: "Navigation",
-      icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
-      action: () => scrollToSection("contact"),
+      id: "product-trueskin",
+      title: "TrueSkin case study",
+      category: "Work",
+      icon: <ExternalLink className="w-3.5 h-3.5 text-accent-primary" />,
+      action: () => { window.location.href = "/products/trueskin"; },
     },
     {
       id: "social-github",
@@ -134,17 +155,12 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
   const scrollToSection = (id: string) => {
     setIsOpen(false);
     const element = document.getElementById(id);
-    if (element) {
-      // Small offset for fixed navbar
-      const navbarOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-      const offsetPosition = elementPosition - navbarOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
+    if (!element) {
+      // Not on the home page: go there.
+      window.location.href = `/#${id}`;
+      return;
     }
+    element.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   // Filter items based on search query

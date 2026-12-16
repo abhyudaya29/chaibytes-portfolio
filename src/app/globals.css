@@ -228,12 +228,53 @@ html.lenis {
     linear-gradient(to bottom, var(--border-custom) 1px, transparent 1px);
 }
 
-/* Hero paper: flat brand cream with a hairline grid. It is the Vanta fallback
-   (phones, reduced motion, before the WebGL chunk lands). */
+/* Hero surface. It is also the Vanta fallback (phones, reduced motion, before the WebGL chunk lands). */
+:root { --hero-bg: #110a06; --hero-grid: rgba(196, 145, 92, 0.1); }
+.light { --hero-bg: #ecdcc6; --hero-grid: rgba(84, 27, 4, 0.07); }
 .hero-paper {
-  background-color: #ecdcc6;
+  background-color: var(--hero-bg);
   background-image:
-    linear-gradient(to right, rgba(84, 27, 4, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(84, 27, 4, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, var(--hero-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-grid) 1px, transparent 1px);
   background-size: 64px 64px;
+}
+
+/* Nav dropdown + sheet motion: same curve and duration scale as the rest of the site. */
+@keyframes nav-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes nav-out { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -6px); } }
+.nav-panel[data-state="open"] { animation: nav-in 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.nav-panel[data-state="closed"] { animation: nav-out 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes sheet-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes sheet-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+.sheet-panel[data-state="open"] { animation: sheet-in 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+.sheet-panel[data-state="closed"] { animation: sheet-out 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.sheet-overlay[data-state="open"] { animation: fade-in 360ms ease-out; }
+.sheet-overlay[data-state="closed"] { animation: fade-out 180ms ease-out; }
+
+/* Card border that follows the pointer: a 1px ring, masked out of a radial gradient. No glow, no fill. */
+.spot-border { position: relative; }
+.spot-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--accent-primary), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.spot-border:hover::before { opacity: 0.55; }
+@media (prefers-reduced-motion: reduce) { .spot-border::before { transition: none; } }
+
+/* Anchored sections clear the fixed header. */
+[id] { scroll-margin-top: 6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel, .sheet-panel, .sheet-overlay { animation: none !important; }
 }

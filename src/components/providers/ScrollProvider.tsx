@@ -1,7 +1,7 @@
 "use client";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import Lenis from "lenis";
-import { cancelFrame, frame } from "framer-motion";
+import { MotionConfig, cancelFrame, frame } from "framer-motion";
 import "lenis/dist/lenis.css";
 
 const LenisContext = createContext<Lenis | null>(null);
@@ -43,5 +43,9 @@ export default function ScrollProvider({ children }: { children: React.ReactNode
     };
   }, []);
 
-  return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
+  return (
+    <LenisContext.Provider value={lenis}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LenisContext.Provider>
+  );
 }

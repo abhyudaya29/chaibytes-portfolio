@@ -1,182 +1,248 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import { Search, Menu, X, ArrowUpRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Menu, Search } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
-import { navLogoOpacity } from "@/lib/motion";
+import { AVAILABILITY, NAV, type NavLink } from "@/lib/nav";
+import { DURATION, EASE, navLogoOpacity } from "@/lib/motion";
 import Wordmark from "@/components/hero/logo/Wordmark";
 import { CupImage, LockupFrame } from "@/components/hero/logo/Lockup";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navItemClass,
+} from "@/components/ui/navigation-menu";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 interface HeaderProps {
   onSearchClick: () => void;
 }
 
-const NAV_ITEMS = [
-  { label: "Home", href: "#hero" },
-  { label: "Partners", href: "#partners" },
-  { label: "Services", href: "#services" },
-  { label: "Products", href: "#projects" },
-  { label: "Workflow", href: "#workflow" },
-  { label: "Track Record", href: "#experience" },
-  { label: "Reviews", href: "#testimonials" },
-  { label: "About", href: "#about" },
-  { label: "Team", href: "#team" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "#contact" },
-];
+/** Hash links become `/#x` off the home page. */
+function useHref() {
+  const home = usePathname() === "/";
+  return (href: string) => (href.startsWith("#") && !home ? `/${href}` : href);
+}
+
+type LinkProps = Omit<React.ComponentPropsWithoutRef<"a">, "href"> & { link: NavLink };
+
+/** Anchor for a nav link: forwards props and ref so Radix `asChild` slots can wrap it. */
+const ItemLink = React.forwardRef<HTMLAnchorElement, LinkProps>(function ItemLink({ link, children, ...rest }, ref) {
+  const resolve = useHref();
+  const href = resolve(link.href);
+  const label = children ?? link.label;
+  if (link.external) {
+    return (
+      <a ref={ref} href={href} target="_blank" rel="noreferrer" {...rest}>
+        {label}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  }
+  if (href.startsWith("#")) {
+    return (
+      <a ref={ref} href={href} {...rest}>
+        {label}
+      </a>
+    );
+  }
+  return (
+    <Link ref={ref} href={href} {...rest}>
+      {label}
+    </Link>
+  );
+});
 
 export default function Header({ onSearchClick }: HeaderProps) {
-  const [activeSection, setActiveSection] = useState("hero");
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const resolve = useHref();
+  const [compact, setCompact] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
+  const [active, setActive] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 25);
-      const sections = NAV_ITEMS.filter((item) => item.href.startsWith("#")).map(
-        (item) => item.href.slice(1)
-      );
-
-      const scrollPosition = window.scrollY + 180;
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setCompact(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Scroll-spy: highlight the group whose section is under the header.
+  useEffect(() => {
+    const map = new Map<string, string>();
+    NAV.forEach((g) => g.sections.forEach((s) => map.set(s, g.key)));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(map.get(e.target.id) ?? null);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    map.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+
+  const pill = (key: string) =>
+    hover === key ? (
+      <motion.span
+        layoutId="nav-pill"
+        className="absolute inset-0 -z-10 rounded-full bg-bg-elevated"
+        transition={{ duration: DURATION.base, ease: EASE }}
+      />
+    ) : null;
+  const itemState = (key: string) => (active === key ? "text-text-primary" : "");
+
   return (
-    <header className="light fixed top-4 left-0 right-0 z-50 w-full px-4 sm:px-6 select-none pointer-events-none">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pointer-events-none sm:px-6">
+      {/* Fixed centre line: compact changes the bar height around it, so the hero logo hand-off target never moves. */}
       <div
-        className={`max-w-7xl mx-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border flex items-center justify-between transition-all duration-300 pointer-events-auto ${
-          scrolled
-            ? "bg-[#ecdcc6] border-[#541b04]/20 shadow-sm"
-            : "bg-[#ecdcc6]/90 border-[#541b04]/10"
+        className={`pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-border-custom bg-bg-base pl-3 pr-2.5 transition-[height,margin,box-shadow] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:pl-4 ${
+          compact ? "mt-5 h-14 shadow-md" : "mt-4 h-16"
         }`}
       >
-        {/* Left: brand lockup. The hero logo lands here, then this takes over. */}
+        {/* Brand lockup: the hero logo lands here, then this takes over. */}
         <a
           id="nav-logo-slot"
-          href="#hero"
+          href={resolve("#hero")}
           aria-label="ChaiBytes home"
-          className="block shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#541b04] [--h:2.25rem]"
+          className="block shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent-primary [--h:1.9rem]"
         >
           <motion.div style={{ opacity: navLogoOpacity }}>
             <LockupFrame cup={<CupImage sizes="40px" />} word={<Wordmark />} />
           </motion.div>
         </a>
 
-        {/* Center: Desktop Navigation links */}
-        <nav className="hidden xl:flex items-center gap-0.5">
-          {NAV_ITEMS.map((item) => {
-            const isLinkActive = item.href.startsWith("#")
-              ? activeSection === item.href.slice(1)
-              : false;
-
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                className={`relative px-3 py-1.5 rounded-full text-[11px] font-semibold tracking-wide uppercase transition-colors duration-200 ${
-                  isLinkActive
-                    ? "text-accent-primary font-bold"
-                    : "text-text-secondary hover:text-text-primary"
-                }`}
-              >
-                {item.label}
-                {isLinkActive && (
-                  <motion.div
-                    layoutId="activeNavIndicator"
-                    className="absolute inset-0 bg-accent-primary/10 rounded-full -z-10 border border-accent-primary/20"
-                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                  />
+        <NavigationMenu onMouseLeave={() => setHover(null)}>
+          <NavigationMenuList>
+            {NAV.map((g) => (
+              <NavigationMenuItem key={g.key} onPointerEnter={() => setHover(g.key)} onFocus={() => setHover(g.key)}>
+                {g.links ? (
+                  <>
+                    <NavigationMenuTrigger className={itemState(g.key)}>
+                      {pill(g.key)}
+                      {g.label}
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent className="w-[min(30rem,90vw)]">
+                      <ul className="grid gap-1 sm:grid-cols-2">
+                        {g.links.map((l) => (
+                          <li key={l.label}>
+                            <NavigationMenuLink asChild>
+                              <ItemLink
+                                link={l}
+                                className="block whitespace-nowrap rounded-xl p-3 outline-none transition-colors duration-[180ms] hover:bg-bg-elevated focus-visible:bg-bg-elevated focus-visible:ring-2 focus-visible:ring-accent-primary"
+                              />
+                            </NavigationMenuLink>
+                            {l.hint && <p className="px-3 pb-2 -mt-2 text-xs text-text-secondary">{l.hint}</p>}
+                          </li>
+                        ))}
+                      </ul>
+                    </NavigationMenuContent>
+                  </>
+                ) : (
+                  <NavigationMenuLink asChild>
+                    <a href={resolve(g.href!)} className={`${navItemClass} ${itemState(g.key)}`}>
+                      {pill(g.key)}
+                      {g.label}
+                    </a>
+                  </NavigationMenuLink>
                 )}
-              </a>
-            );
-          })}
-        </nav>
+              </NavigationMenuItem>
+            ))}
+          </NavigationMenuList>
+        </NavigationMenu>
 
-        {/* Right: Quick actions (Search, Theme, Book Button) */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Cmd+K Search Button */}
+        <div className="flex items-center gap-2">
+          {!compact && (
+            <span className="hidden whitespace-nowrap pr-2 text-xs text-text-secondary min-[1360px]:inline">
+              {AVAILABILITY}
+            </span>
+          )}
           <button
             onClick={onSearchClick}
-            aria-label="Search or run commands"
-            className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-bg-elevated border border-border-custom hover:border-accent-primary text-text-secondary hover:text-text-primary transition-all duration-200 text-xs font-mono shadow-sm"
+            aria-label="Search or run a command"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-border-custom text-text-secondary outline-none transition-colors duration-[180ms] hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent-primary"
           >
-            <Search className="w-3.5 h-3.5 text-accent-primary" />
-            <span className="hidden md:inline">Search</span>
-            <kbd className="hidden sm:inline px-1.5 py-0.5 rounded bg-bg-card border border-border-custom text-[10px] text-text-secondary font-sans font-medium">
-              ⌘K
-            </kbd>
+            <Search className="size-4" aria-hidden />
           </button>
-
-          {/* Theme Switcher Toggle */}
           <ThemeToggle />
-
-          {/* CTA Link */}
           <a
-            href="#contact"
-            className="hidden sm:flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-accent-primary hover:bg-accent-hover text-white transition-all duration-200 shadow-sm"
+            href={resolve("#contact")}
+            className={`hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-accent-primary font-semibold text-bg-base outline-none transition-[background-color,padding] duration-[180ms] hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base sm:inline-flex ${
+              compact ? "h-9 px-4 text-sm" : "h-10 px-5 text-sm"
+            }`}
           >
-            <span>Let&apos;s Talk</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            Start a project
+            <ArrowUpRight className="size-4" aria-hidden />
           </a>
 
-          {/* Mobile menu hamburger toggle */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle mobile navigation menu"
-            className="xl:hidden p-2 rounded-full bg-bg-elevated border border-border-custom text-text-secondary hover:text-text-primary focus:outline-none"
-          >
-            {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger
+              aria-label="Open menu"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-border-custom text-text-secondary outline-none transition-colors hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent-primary lg:hidden"
+            >
+              <Menu className="size-4" aria-hidden />
+            </SheetTrigger>
+            <SheetContent>
+              <SheetTitle className="font-editorial text-2xl">Menu</SheetTitle>
+              <SheetDescription className="sr-only">Site navigation</SheetDescription>
+              <nav aria-label="Mobile" className="flex flex-col gap-6">
+                {NAV.map((g) => (
+                  <div key={g.key}>
+                    {g.links ? (
+                      <>
+                        <p className="mb-1 text-xs font-medium text-text-secondary">{g.label}</p>
+                        <ul>
+                          {g.links.map((l) => (
+                            <li key={l.label}>
+                              <SheetClose asChild>
+                                <ItemLink
+                                  link={l}
+                                  className="block whitespace-nowrap rounded-lg py-2 text-base text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+                                />
+                              </SheetClose>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : (
+                      <SheetClose asChild>
+                        <a
+                          href={resolve(g.href!)}
+                          className="block whitespace-nowrap rounded-lg py-2 text-base font-medium text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+                        >
+                          {g.label}
+                        </a>
+                      </SheetClose>
+                    )}
+                  </div>
+                ))}
+              </nav>
+              <div className="mt-auto flex flex-col gap-3">
+                <p className="text-xs text-text-secondary">{AVAILABILITY}</p>
+                <SheetClose asChild>
+                  <a
+                    href={resolve("#contact")}
+                    className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-accent-primary px-5 text-sm font-semibold text-bg-base outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base"
+                  >
+                    Start a project
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </a>
+                </SheetClose>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
-            className="xl:hidden mt-3 max-w-sm mx-auto p-4 rounded-3xl bg-bg-card border border-border-custom shadow-2xl backdrop-blur-xl pointer-events-auto"
-          >
-            <div className="flex flex-col gap-1.5 max-h-[75vh] overflow-y-auto">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider text-text-secondary hover:text-text-primary hover:bg-bg-elevated transition-colors flex items-center justify-between"
-                >
-                  <span>{item.label}</span>
-                  <span className="text-accent-primary">→</span>
-                </a>
-              ))}
-              <a
-                href="#contact"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="mt-2 w-full py-2.5 rounded-xl bg-accent-primary hover:bg-accent-hover text-white text-center text-xs font-mono font-bold uppercase tracking-wider transition-colors shadow-sm"
-              >
-                Let&apos;s Build
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }
