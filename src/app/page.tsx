@@ -4,10 +4,10 @@ import Partners from "@/components/agency/Partners";
 import Services from "@/components/agency/Services";
 import Process from "@/components/agency/Process";
 import Work from "@/components/agency/Work";
-import Stack from "@/components/agency/Stack";
 import Proof from "@/components/agency/Proof";
 import Engagement from "@/components/agency/Engagement";
 import About from "@/components/agency/About";
+import Blog from "@/components/agency/Blog";
 import Faq from "@/components/agency/Faq";
 import Contact from "@/components/agency/Contact";
 import Footer from "@/components/agency/Footer";
@@ -22,10 +22,10 @@ export default function Home() {
         <Services />
         <Process />
         <Work />
-        <Stack />
         <Proof />
         <Engagement />
         <About />
+        <Blog />
         <Faq />
         <Contact />
       </main>

@@ -153,20 +153,14 @@ export default function HeroSection() {
               ChaiBytes is an AI SaaS product studio building practical AI agents, voice systems,
               automation platforms, and scalable SaaS products engineered to solve real business problems.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <MagneticLink
-                href="#contact"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-accent-primary px-6 py-3 text-sm font-semibold text-bg-base transition-colors duration-[180ms] hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-primary"
-              >
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <MagneticLink href="#contact" className="btn btn-primary max-sm:w-full max-sm:justify-between">
                 Brew your product with us
-                <ArrowUpRight className="size-4" aria-hidden />
+                <span className="btn-chip"><ArrowUpRight aria-hidden /></span>
               </MagneticLink>
-              <a
-                href="#work"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap underline decoration-accent-primary decoration-2 underline-offset-[6px] transition-colors duration-[180ms] hover:text-accent-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-primary"
-              >
-                Explore products
-                <ArrowDown className="size-4" aria-hidden />
+              <a href="#work" className="btn btn-secondary max-sm:w-full max-sm:justify-between">
+                See our work
+                <span className="btn-chip"><ArrowDown aria-hidden /></span>
               </a>
             </div>
           </motion.div>

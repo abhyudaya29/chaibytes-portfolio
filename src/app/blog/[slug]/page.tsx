@@ -5,7 +5,10 @@ import { notFound } from "next/navigation";
 import { getPostBySlug, getAllPosts } from "@/lib/blog";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
-import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import Footer from "@/components/agency/Footer";
+import { formatDate } from "@/components/blog/Book";
+import HomeNavigation from "@/components/navigation/HomeNavigation";
 
 const options = {
   theme: "one-dark-pro",
@@ -61,19 +64,6 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
     notFound();
   }
 
-  const formatDate = (dateStr: string) => {
-    try {
-      const date = new Date(dateStr);
-      return date.toLocaleDateString("en-US", {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      });
-    } catch {
-      return dateStr;
-    }
-  };
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -89,98 +79,43 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-bg-base text-text-primary selection:bg-accent-primary selection:text-text-primary overflow-x-hidden font-body py-12 px-6 sm:px-12 md:px-24">
-        {/* Procedural background noise overlay */}
+    <div className="min-h-screen overflow-x-clip bg-bg-base font-body text-text-primary">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <HomeNavigation />
+      <main className="mx-auto w-full max-w-3xl px-5 pb-24 pt-32 sm:px-8">
+        <Link href="/blog" className="text-link text-text-secondary">
+          <ArrowLeft aria-hidden /> All posts
+        </Link>
 
-        {/* Hardware accelerated physics-based custom cursor */}
+        <header className="mb-12 mt-8 border-b border-border-custom pb-8">
+          <h1 className="font-editorial text-4xl leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">{post.title}</h1>
+          <p className="mt-5 text-base leading-relaxed text-text-secondary sm:text-lg">{post.description}</p>
+          <p className="mt-6 text-sm text-text-secondary">
+            {[post.authorName, formatDate(post.date), post.readingTime, ...post.tags].filter(Boolean).join(" · ")}
+          </p>
+        </header>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        {post.coverImage && (
+          // eslint-disable-next-line @next/next/no-img-element -- cover hosts come from the blog API
+          <img src={post.coverImage} alt="" className="mb-12 w-full rounded-xl border border-border-custom" />
+        )}
 
-        <div className="max-w-3xl mx-auto relative z-10 pt-8 pb-24">
-          {/* Back to Blog */}
-          <div className="mb-8">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-[11px] font-mono tracking-widest text-text-secondary hover:text-accent-primary transition-colors group uppercase"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-              <span>Back to Intellect Feed</span>
-            </Link>
-          </div>
-
-          {/* Article Header */}
-          <header className="space-y-6 mb-12 pb-8 border-b border-border-custom/30">
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-text-secondary/60">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-accent-primary" />
-                {formatDate(post.date)}
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-border-custom" />
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-accent-primary" />
-                {post.readingTime}
-              </span>
-              {post.authorName && (
-                <>
-                  <span className="w-1.5 h-1.5 rounded-full bg-border-custom" />
-                  <span className="flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5 text-accent-primary" />
-                    {post.authorName}
-                  </span>
-                </>
-              )}
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-text-primary uppercase tracking-tight leading-tight">
-              {post.title}
-            </h1>
-
-            <p className="text-base sm:text-lg text-text-secondary font-body leading-relaxed max-w-2xl">
-              {post.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2 pt-2">
-              {post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-bg-card border border-border-custom text-text-secondary"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </header>
-
-          {/* Featured Cover Image */}
-          {post.coverImage && (
-            <div className="relative w-full aspect-[16/9] mb-12 overflow-hidden rounded-2xl border border-border-custom/30 shadow-2xl bg-bg-card/30">
-              <img
-                src={post.coverImage}
-                alt={post.title}
-                className="w-full h-full object-contain"
-              />
-            </div>
+        <article className="article">
+          {post.content.trim().startsWith("<") || post.content.includes("</p>") || post.content.includes("</h2>") ? (
+            <div dangerouslySetInnerHTML={{ __html: post.content }} />
+          ) : (
+            <MDXRemote
+              source={post.content}
+              options={{
+                mdxOptions: {
+                  rehypePlugins: [[rehypePrettyCode as any, options]],
+                },
+              }}
+            />
           )}
-
-          {/* Article Body */}
-          <article className="prose prose-invert max-w-none prose-orange prose-headings:font-heading prose-headings:uppercase prose-headings:tracking-wide prose-p:text-text-secondary/90 prose-p:leading-relaxed prose-code:text-accent-primary prose-a:text-accent-primary hover:prose-a:text-accent-hover transition-colors font-body">
-            {post.content.trim().startsWith("<") || post.content.includes("</p>") || post.content.includes("</h2>") ? (
-              <div dangerouslySetInnerHTML={{ __html: post.content }} />
-            ) : (
-              <MDXRemote 
-                source={post.content} 
-                options={{
-                  mdxOptions: {
-                    rehypePlugins: [[rehypePrettyCode as any, options]],
-                  }
-                }}
-              />
-            )}
-          </article>
-        </div>
-      </div>
+        </article>
+      </main>
+      <Footer />
+    </div>
   );
 }

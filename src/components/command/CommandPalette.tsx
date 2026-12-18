@@ -67,13 +67,6 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
       action: () => scrollToSection("engagement"),
     },
     {
-      id: "nav-stack",
-      title: "Go to tech stack",
-      category: "Navigation",
-      icon: <Navigation className="w-3.5 h-3.5 text-accent-primary" />,
-      action: () => scrollToSection("stack"),
-    },
-    {
       id: "nav-about",
       title: "Go to about",
       category: "Navigation",

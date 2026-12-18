@@ -60,12 +60,35 @@ const SERVICES: Service[] = [
   },
 ];
 
+const SALESFORCE: { title: string; outcome: string; tags: string[] }[] = [
+  {
+    title: "Custom development and CRM apps",
+    outcome: "Applications, components and screens built around the way your team works, instead of bending the team to the defaults.",
+    tags: ["Apex", "LWC", "Aura"],
+  },
+  {
+    title: "Process automation and reporting",
+    outcome: "Repetitive steps run themselves, and reports and dashboards show where the process stands.",
+    tags: ["Flows", "Triggers", "Batch Apex", "Dashboards"],
+  },
+  {
+    title: "Sales Cloud and Service Cloud",
+    outcome: "Implementation, data management and performance tuning, plus fixing what already breaks in your org.",
+    tags: ["SOQL", "Data management", "Troubleshooting"],
+  },
+  {
+    title: "Integrations and AI",
+    outcome: "Connect Salesforce to your other systems and add AI-assisted steps where they save real time.",
+    tags: ["REST API", "Data Cloud", "Einstein Prompt Builder"],
+  },
+];
+
 export default function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="border-t border-border-custom bg-bg-base py-24 md:py-32">
       <div className={wrap}>
-        <SectionHead id="services-title" kicker="Services" title={<>What we build, and what you get from it.</>}>
-          Six things we do well. Each one starts from an outcome you can check, not a feature list.
+        <SectionHead id="services-title" title={<>What we build, and what you get from it.</>}>
+          Six things we do well, plus Salesforce. Each one starts from an outcome you can check, not a feature list.
         </SectionHead>
 
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -84,18 +107,35 @@ export default function Services() {
                 <div className={`flex flex-1 flex-col gap-3 p-6 ${s.featured ? "sm:pl-2" : "pt-2"}`}>
                   <h3 className="font-editorial text-2xl leading-tight text-text-primary">{s.title}</h3>
                   <p className="text-sm leading-relaxed text-text-secondary">{s.outcome}</p>
-                  <ul className="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Technologies">
-                    {s.tags.slice(0, 3).map((t) => (
-                      <li key={t} className="whitespace-nowrap rounded-full border border-border-custom px-3 py-1 font-mono text-xs text-text-secondary">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-auto pt-2 font-mono text-xs text-text-secondary">
+                    <span className="sr-only">Technologies: </span>
+                    {s.tags.join(" · ")}
+                  </p>
                 </div>
               </SpotCard>
             </Reveal>
           ))}
         </ul>
+
+        <Reveal className="mt-20">
+          <div id="service-salesforce" className="grid gap-4 lg:grid-cols-12 lg:gap-16">
+            <h3 className="font-editorial text-4xl leading-tight text-text-primary lg:col-span-4">Salesforce</h3>
+            <p className="max-w-xl text-base leading-relaxed text-text-secondary lg:col-span-8">
+              CRM builds, automation and integrations for teams that already run on Salesforce, or are moving to it.
+            </p>
+          </div>
+          <dl className="mt-10 grid gap-x-16 md:grid-cols-2">
+            {SALESFORCE.map((s) => (
+              <div key={s.title} className="border-t border-border-custom py-6">
+                <dt className="font-editorial text-2xl leading-tight text-text-primary">{s.title}</dt>
+                <dd className="mt-3 text-sm leading-relaxed text-text-secondary">
+                  {s.outcome}
+                  <span className="mt-3 block font-mono text-xs">{s.tags.join(" · ")}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   );

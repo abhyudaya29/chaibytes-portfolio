@@ -29,7 +29,7 @@ export default function Process() {
   return (
     <section id="process" aria-labelledby="process-title" className="border-t border-border-custom bg-bg-elevated py-24 md:py-32">
       <div className={wrap}>
-        <SectionHead id="process-title" kicker="Process" title={<>From scope to launch in four layers.</>}>
+        <SectionHead id="process-title" title={<>From scope to launch in four layers.</>}>
           You work with the people building the product, and you see it working every week.
         </SectionHead>
 

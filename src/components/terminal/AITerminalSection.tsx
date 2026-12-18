@@ -12,7 +12,7 @@ const INITIAL_NODES = [
     push: { x: 30, y: 80, label: "Git Push", type: "trigger", icon: "💬", desc: "Commit main" },
     build: { x: 210, y: 80, label: "Vercel Build", type: "agent", icon: "🤖", desc: "Compile app" },
     propagate: { x: 390, y: 80, label: "Propagate", type: "agent", icon: "📡", desc: "22 regions" },
-    live: { x: 570, y: 80, label: "Live Deploy", type: "action", icon: "✅", desc: "raytalk.production" },
+    live: { x: 570, y: 80, label: "Live Deploy", type: "action", icon: "✅", desc: "app.production" },
   },
   // Tab 1: AI Workflow (Matches Dribbble / User Template)
   {

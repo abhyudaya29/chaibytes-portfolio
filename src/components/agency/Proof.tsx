@@ -1,6 +1,5 @@
 import Reveal from "./Reveal";
 import SectionHead, { wrap } from "./SectionHead";
-import SpotCard from "./SpotCard";
 
 // TODO(review): these quotes were carried over unchanged from the old TestimonialsSection.
 // Confirm each name, title and quote is real and approved before launch; delete any that are not.
@@ -17,17 +16,26 @@ export default function Proof() {
   return (
     <section id="proof" aria-labelledby="proof-title" className="border-t border-border-custom bg-bg-elevated py-24 md:py-32">
       <div className={wrap}>
-        <SectionHead id="proof-title" kicker="Client notes" title={<>What clients say.</>} />
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <SectionHead id="proof-title" title={<>What clients say.</>} />
+        <ul className="grid gap-x-10 md:grid-cols-2 lg:grid-cols-6">
           {NOTES.map((n, i) => (
-            <Reveal as="li" key={n.name} delay={(i % 3) * 0.06}>
-              <SpotCard as="figure" className="flex h-full flex-col justify-between gap-6 p-6">
-                <blockquote className="text-base leading-relaxed text-text-primary">&ldquo;{n.quote}&rdquo;</blockquote>
-                <figcaption>
+            <Reveal
+              as="li"
+              key={n.name}
+              delay={(i % 3) * 0.06}
+              className={`border-t border-border-custom py-8 ${i === 0 ? "md:col-span-2 lg:col-span-6" : i < 3 ? "lg:col-span-3" : "lg:col-span-2"}`}
+            >
+              <figure className="flex h-full flex-col justify-between gap-6">
+                <blockquote
+                  className={i === 0 ? "max-w-4xl font-editorial text-3xl leading-snug text-text-primary md:text-4xl" : "leading-relaxed text-text-primary"}
+                >
+                  &ldquo;{n.quote}&rdquo;
+                </blockquote>
+                <figcaption className="text-sm">
                   <span className="block font-semibold text-text-primary">{n.name}</span>
-                  <span className="block text-sm text-text-secondary">{n.role}</span>
+                  <span className="block text-text-secondary">{n.role}</span>
                 </figcaption>
-              </SpotCard>
+              </figure>
             </Reveal>
           ))}
         </ul>

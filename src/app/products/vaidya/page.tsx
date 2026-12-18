@@ -206,7 +206,7 @@ export default function VaidyaProduct() {
             className="flex flex-col sm:flex-row items-center gap-4 w-full justify-center mt-4"
           >
             <a
-              href="mailto:abhyudaya.dubey@gmail.com?subject=Vaidya%20Free%20Trial"
+              href="mailto:abhyudayadev123@gmail.com?subject=Vaidya%20Free%20Trial"
               className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent-primary text-text-primary hover:bg-accent-hover font-mono text-xs uppercase font-bold tracking-widest shadow-lg shadow-accent-primary/20 transition-all text-center"
             >
               Start Free Trial
@@ -551,13 +551,13 @@ export default function VaidyaProduct() {
 
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full justify-center mt-2">
             <a
-              href="mailto:abhyudaya.dubey@gmail.com?subject=Vaidya%20Free%20Trial"
+              href="mailto:abhyudayadev123@gmail.com?subject=Vaidya%20Free%20Trial"
               className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent-primary text-text-primary hover:bg-accent-hover font-mono text-xs uppercase font-bold tracking-widest transition-all text-center"
             >
               Get Started Free
             </a>
             <a
-              href="mailto:abhyudaya.dubey@gmail.com?subject=Book%20Vaidya%20Demo"
+              href="mailto:abhyudayadev123@gmail.com?subject=Book%20Vaidya%20Demo"
               className="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-border-custom hover:border-accent-primary/30 font-mono text-xs uppercase font-bold tracking-widest text-text-primary transition-all text-center"
             >
               Book a Demo

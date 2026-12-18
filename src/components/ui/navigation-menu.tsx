@@ -36,7 +36,7 @@ export const NavigationMenuTrigger = ({ className, children, ...props }: React.C
 export const NavigationMenuContent = ({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Content>) => (
   <NavigationMenuPrimitive.Content
     className={cn(
-      "nav-panel absolute left-1/2 top-full z-50 mt-3 -translate-x-1/2 rounded-2xl border border-border-custom bg-bg-card p-2 shadow-xl",
+      "nav-panel absolute left-1/2 top-full z-50 mt-6 before:absolute before:inset-x-0 before:-top-6 before:h-6 -translate-x-1/2 rounded-2xl border border-border-custom bg-bg-card p-2 shadow-xl",
       className,
     )}
     {...props}

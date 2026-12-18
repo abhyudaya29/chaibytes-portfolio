@@ -10,7 +10,7 @@ const QA = [
   { q: "Do your voice agents handle Hinglish?", a: "Yes. Vaidya, our voice receptionist, supports Hinglish code-switching and the major Indian languages." },
   { q: "Which models and stack do you use?", a: "Mostly Next.js, FastAPI and PostgreSQL, with OpenAI and Claude APIs for the model layer. We choose per project; the full list is in the tech stack section." },
   { q: "Can you work on a product we already have?", a: "Yes. We have joined existing products as engineering partners, for example on the RaySuite AI platform." },
-  { q: "Where are you based?", a: "Delhi, India, on IST, working with clients across time zones." },
+  // { q: "Where are you based?", a: "Delhi, India, on IST, working with clients across time zones." },
 ];
 
 export default function Faq() {
@@ -18,7 +18,7 @@ export default function Faq() {
     <section id="faq" aria-labelledby="faq-title" className="border-t border-border-custom bg-bg-base py-24 md:py-32">
       <div className={`${wrap} grid gap-12 lg:grid-cols-12`}>
         <div className="lg:col-span-4">
-          <SectionHead id="faq-title" kicker="FAQ" title={<>Before you write to us.</>} />
+          <SectionHead id="faq-title" title={<>Before you write to us.</>} />
         </div>
         <Reveal className="lg:col-span-8">
           <div className="divide-y divide-border-custom border-y border-border-custom">

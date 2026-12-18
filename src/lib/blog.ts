@@ -9,6 +9,8 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_URL || process.env.API_URL || (isDe
 
 interface BlogFetchOptions {
   fallbackToLocal?: boolean;
+  /** Seconds to cache the API response. Without it every request refetches. */
+  revalidate?: number;
 }
 
 export interface PostData {
@@ -172,12 +174,12 @@ function getLocalPostBySlug(slug: string): PostData | null {
 }
 
 export async function getAllPosts(options: BlogFetchOptions = {}): Promise<PostData[]> {
-  const { fallbackToLocal = true } = options;
+  const { fallbackToLocal = true, revalidate } = options;
 
   try {
     // Attempt to fetch from external API
     const res = await fetch(`${BASE_URL}/portfolio/blogs?include_drafts=true`, {
-      cache: "no-store",
+      ...(revalidate ? { next: { revalidate } } : { cache: "no-store" as const }),
     });
 
     if (!res.ok) {

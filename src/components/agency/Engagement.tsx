@@ -1,7 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHead, { wrap } from "./SectionHead";
-import SpotCard from "./SpotCard";
 
 // TODO(review): all three models, their wording and the "best for" lines are drafted from the
 // Process copy, not from existing offers. Confirm they match how ChaiBytes really works.
@@ -31,35 +30,30 @@ export default function Engagement() {
   return (
     <section id="engagement" aria-labelledby="engagement-title" className="border-t border-border-custom bg-bg-base py-24 md:py-32">
       <div className={wrap}>
-        <SectionHead id="engagement-title" kicker="Engagement" title={<>Three ways to work with us.</>}>
+        <SectionHead id="engagement-title" title={<>Three ways to work with us.</>}>
           Pick the one that fits where you are. We quote after we talk, so there is no price list here.
         </SectionHead>
-        <ul className="grid gap-4 lg:grid-cols-3">
+        <ul className="grid divide-y divide-border-custom overflow-hidden rounded-2xl border border-border-custom bg-bg-card lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {MODELS.map((m, i) => (
-            <Reveal as="li" key={m.name} delay={i * 0.06}>
-              <SpotCard as="article" className="flex h-full flex-col gap-4 p-7">
-                <h3 className="font-editorial text-3xl text-text-primary">{m.name}</h3>
-                <p className="leading-relaxed text-text-secondary">{m.summary}</p>
-                <p className="text-sm text-text-primary">
-                  <span className="text-text-secondary">Best for: </span>
-                  {m.fit}
-                </p>
-                <ul className="space-y-2 border-t border-border-custom pt-4 text-sm text-text-secondary">
-                  {m.gets.map((g) => (
-                    <li key={g} className="flex gap-2">
-                      <span aria-hidden className="text-accent-primary">–</span>
-                      {g}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="#contact"
-                  className="mt-auto inline-flex items-center gap-1.5 whitespace-nowrap pt-4 text-sm font-semibold text-text-primary underline decoration-accent-primary decoration-2 underline-offset-[6px] outline-none hover:text-accent-primary focus-visible:ring-2 focus-visible:ring-accent-primary"
-                >
-                  Talk about this
-                  <ArrowUpRight className="size-4" aria-hidden />
-                </a>
-              </SpotCard>
+            <Reveal as="li" key={m.name} delay={i * 0.06} className="flex flex-col gap-4 p-6 sm:p-8">
+              <h3 className="font-editorial text-3xl text-text-primary">{m.name}</h3>
+              <p className="leading-relaxed text-text-secondary">{m.summary}</p>
+              <p className="text-sm leading-relaxed text-text-primary">
+                <span className="text-text-secondary">Best for: </span>
+                {m.fit}
+              </p>
+              <ul className="mb-4 space-y-2 border-t border-border-custom pt-4 text-sm text-text-secondary">
+                {m.gets.map((g) => (
+                  <li key={g} className="flex gap-3">
+                    <Check aria-hidden className="mt-1 size-4 shrink-0 text-accent-primary" strokeWidth={1.5} />
+                    {g}
+                  </li>
+                ))}
+              </ul>
+              <a href="#contact" className="btn btn-secondary mt-auto self-start">
+                Talk about this
+                <span className="btn-chip"><ArrowUpRight aria-hidden /></span>
+              </a>
             </Reveal>
           ))}
         </ul>

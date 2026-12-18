@@ -194,7 +194,7 @@ export default function TrueSkinProduct() {
             className="flex flex-col sm:flex-row items-center gap-4 w-full justify-center mt-4"
           >
             <a
-              href="mailto:abhyudaya.dubey@gmail.com?subject=TrueSkin%20Integration%20Inquiry"
+              href="mailto:abhyudayadev123@gmail.com?subject=TrueSkin%20Integration%20Inquiry"
               className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent-primary text-text-primary hover:bg-accent-hover font-mono text-xs uppercase font-bold tracking-widest shadow-lg shadow-accent-primary/20 transition-all text-center"
             >
               Get API Access
@@ -545,7 +545,7 @@ export default function TrueSkinProduct() {
 
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full justify-center mt-2">
             <a
-              href="mailto:abhyudaya.dubey@gmail.com?subject=TrueSkin%20Integration%20Request"
+              href="mailto:abhyudayadev123@gmail.com?subject=TrueSkin%20Integration%20Request"
               className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent-primary text-text-primary hover:bg-accent-hover font-mono text-xs uppercase font-bold tracking-widest transition-all text-center"
             >
               Request Developer Access

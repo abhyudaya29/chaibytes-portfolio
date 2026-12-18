@@ -2,7 +2,7 @@ export const PERSONAL_INFO = {
   name: "Abhyudaya Dubey",
   location: "Delhi, India 🇮🇳",
   coordinates: "28.6139° N, 77.2090° E",
-  email: "abhyudaya.dubey@gmail.com", // Updated as noted earlier
+  email: "abhyudayadev123@gmail.com",
   github: "https://github.com/abhyudaya29",
   linkedin: "https://linkedin.com/in/abhyudaya-dubey-8771a7203/?skipRedirect=true",
   twitter: "https://x.com/chaiwalahacoder",
@@ -76,8 +76,6 @@ export const EXPERIENCE_TIMELINE = [
     role: "Founding Product Builders",
     description: "Collaborated as core product engineers building the all-in-one AI-powered Marketing OS designed as a central AI command layer for brands, D2C businesses, and growth teams.",
     bullets: [
-      "RayTarget: Co-developed the personalization, campaign targeting, and automated UGC/product video generation workflow engines driving brand growth.",
-      "RayTalk: Engineered the conversational AI customer support desk, enabling automated, context-aware query resolution at scale.",
       "RayCRM: Architected and integrated the core CRM system for seamless lead tracking, profiling, and analytics consolidation.",
     ],
     tech: ["React", "FastAPI", "PostgreSQL", "LangChain", "LLM APIs", "Redis", "WebSockets"],
@@ -144,30 +142,8 @@ export const PROJECTS_DATA = [
     githubUrl: "#",
     featured: true,
   },
-  {
-    id: "raytalk",
-    category: "Real-time Platform",
-    name: "RayTalk",
-    description:
-      "AI-powered omnichannel customer engagement platform that helps businesses manage customer communication, automate workflows, and drive sales across WhatsApp, Instagram, Facebook, and web chat.",
-    highlight: "Real-time ticket routing, event-driven workflows, Meta API integrations, and Google Sheets lead syncing.",
-    tech: ["React", "FastAPI", "PostgreSQL", "SQLAlchemy", "Redis", "Meta APIs", "Google Sheets API", "React Query", "Chakra UI"],
-    liveUrl: "https://talky.raysuite.ai/login",
-    githubUrl: "#",
-    featured: false,
-  },
-  {
-    id: "raytarget",
-    category: "Marketing Automation",
-    name: "RayTarget",
-    description:
-      "AI-powered marketing and creative automation platform focused on helping businesses generate high-converting ad creatives, automate campaign workflows, and accelerate content production.",
-    highlight: "Automated image/video ad generation, programmatic campaign flows, and ad platform integrations.",
-    tech: ["React", "FastAPI", "Python", "LLM APIs", "PostgreSQL", "Redis", "Cloud Storage"],
-    liveUrl: "https://raysuite.ai/fastlogin?r=UkFZVEFSR0VU",
-    githubUrl: "#",
-    featured: false,
-  },
+  
+  
 
 ];
 
@@ -224,7 +200,7 @@ export const TERMINAL_SEQUENCES = [
       { text: "› Triggering Vercel deployment...", isLog: true, delay: 600 },
       { text: "✓ Build completed in 34s", isLog: true, delay: 400 },
       { text: "✓ Edge network propagated (22 regions)", isLog: true, delay: 300 },
-      { text: "✓ raytalk.production → LIVE", isLog: true, isSuccess: true, delay: 100 },
+      { text: "✓ app.production → LIVE", isLog: true, isSuccess: true, delay: 100 },
     ],
   },
   {
@@ -253,7 +229,7 @@ export const TERMINAL_SEQUENCES = [
     tab: "System Check",
     identity: "abhyudaya@production:~$",
     commands: [
-      { text: "curl https://api.raytalk.app/health", delay: 600 },
+      { text: "curl https://api.chaibytes.in/health", delay: 600 },
       {
         text: '{ "status": "ok", "uptime": "99.94%", "db": "connected", "redis": "connected", "ws_clients": 847 }',
         isLog: true,
