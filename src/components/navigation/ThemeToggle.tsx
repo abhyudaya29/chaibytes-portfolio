@@ -13,7 +13,7 @@ export default function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-9 h-9 rounded-full bg-bg-base/30 border border-border-custom/50 shrink-0" />
+      <div className="icon-btn" />
     );
   }
 
@@ -22,14 +22,14 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="p-2.5 rounded-full bg-bg-base/60 hover:bg-accent-primary/10 border border-border-custom hover:border-accent-primary/45 text-text-secondary hover:text-accent-primary transition-all duration-300 cursor-pointer flex items-center justify-center shrink-0"
+      className="icon-btn"
       aria-label="Toggle Theme"
       title={isDark ? "Activate Light Mode" : "Activate Dark Mode"}
     >
       {isDark ? (
-        <Sun className="w-4 h-4 text-text-secondary hover:text-accent-primary shrink-0" />
+        <Sun className="w-4 h-4 shrink-0" />
       ) : (
-        <Moon className="w-4 h-4 text-text-secondary hover:text-accent-primary shrink-0" />
+        <Moon className="w-4 h-4 shrink-0" />
       )}
     </button>
   );

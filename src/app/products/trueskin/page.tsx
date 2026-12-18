@@ -16,8 +16,6 @@ import {
   AlertCircle
 } from "lucide-react";
 import Link from "next/link";
-import NoiseBg from "@/components/shared/NoiseBg";
-import CustomCursor from "@/components/shared/CustomCursor";
 import SectionLabel from "@/components/shared/SectionLabel";
 import { SparklesText } from "@/components/ui/sparkles-text";
 import { Highlighter } from "@/components/ui/highlighter";
@@ -101,8 +99,6 @@ export default function TrueSkinProduct() {
     <div className="relative min-h-screen bg-bg-base text-text-primary selection:bg-accent-primary selection:text-text-primary overflow-x-hidden font-body">
       
       {/* Background Noise and Cursor */}
-      <NoiseBg />
-      <CustomCursor />
 
       {/* Floating Header */}
       <header className="sticky top-0 z-50 w-full border-b border-border-custom/20 bg-bg-base/80 backdrop-blur-md">
@@ -198,7 +194,7 @@ export default function TrueSkinProduct() {
             className="flex flex-col sm:flex-row items-center gap-4 w-full justify-center mt-4"
           >
             <a
-              href="mailto:abhyudaya.dubey@gmail.com?subject=TrueSkin%20Integration%20Inquiry"
+              href="mailto:abhyudayadev123@gmail.com?subject=TrueSkin%20Integration%20Inquiry"
               className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent-primary text-text-primary hover:bg-accent-hover font-mono text-xs uppercase font-bold tracking-widest shadow-lg shadow-accent-primary/20 transition-all text-center"
             >
               Get API Access
@@ -549,7 +545,7 @@ export default function TrueSkinProduct() {
 
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full justify-center mt-2">
             <a
-              href="mailto:abhyudaya.dubey@gmail.com?subject=TrueSkin%20Integration%20Request"
+              href="mailto:abhyudayadev123@gmail.com?subject=TrueSkin%20Integration%20Request"
               className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent-primary text-text-primary hover:bg-accent-hover font-mono text-xs uppercase font-bold tracking-widest transition-all text-center"
             >
               Request Developer Access

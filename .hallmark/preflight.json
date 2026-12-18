@@ -1,0 +1,13 @@
+{
+  "scanned": "2026-12-16",
+  "findings": {
+    "fonts": "Outfit, Inter, Manrope, Instrument Serif and JetBrains Mono in src/lib/fonts.ts",
+    "palette": "Warm sand, roasted brown and cream in src/app/globals.css and public/brand",
+    "motion": "Lenis and Framer Motion in package.json",
+    "spacing": "Tailwind 4 and component styles in src/app/globals.css",
+    "framework": "Next.js 16.2.6 App Router",
+    "material": "ChaiBytes brand files, published portfolio, and an authentic TrueSkin public intake capture"
+  },
+  "preserve": ["Current public routes, data, product assets and home page", "Existing font and motion packages"],
+  "introduce": ["Three standalone hero directions at /creative-directions", "Route-scoped palettes, Hairline patch bay and a labeled Vaidya call-flow example"]
+}

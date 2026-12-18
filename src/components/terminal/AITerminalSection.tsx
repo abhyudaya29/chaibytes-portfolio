@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Terminal as TerminalIcon, Play, RefreshCw, ZoomIn, ZoomOut, Maximize2, Quote, CheckCircle2 } from "lucide-react";
 import { TERMINAL_SEQUENCES } from "@/lib/constants";
 import SectionLabel from "../shared/SectionLabel";
-import AmbientOrb from "../shared/AmbientOrb";
 
 // Node database definitions for each tab
 const INITIAL_NODES = [
@@ -13,7 +12,7 @@ const INITIAL_NODES = [
     push: { x: 30, y: 80, label: "Git Push", type: "trigger", icon: "💬", desc: "Commit main" },
     build: { x: 210, y: 80, label: "Vercel Build", type: "agent", icon: "🤖", desc: "Compile app" },
     propagate: { x: 390, y: 80, label: "Propagate", type: "agent", icon: "📡", desc: "22 regions" },
-    live: { x: 570, y: 80, label: "Live Deploy", type: "action", icon: "✅", desc: "raytalk.production" },
+    live: { x: 570, y: 80, label: "Live Deploy", type: "action", icon: "✅", desc: "app.production" },
   },
   // Tab 1: AI Workflow (Matches Dribbble / User Template)
   {
@@ -252,12 +251,11 @@ export default function AITerminalSection() {
 
   return (
     <section id="workflow" className="relative min-h-screen py-24 px-6 sm:px-12 md:px-24 bg-bg-base overflow-hidden">
-      <AmbientOrb className="top-1/4 left-1/4 bg-accent-primary/5" duration={18} />
 
       <div className="relative max-w-4xl mx-auto z-10 flex flex-col gap-12">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center gap-4 max-w-xl mx-auto">
-          <SectionLabel label="07 / Systems Console" />
+          <SectionLabel label="Lab" />
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading tracking-tight text-text-primary uppercase">
             Systems Console
           </h2>

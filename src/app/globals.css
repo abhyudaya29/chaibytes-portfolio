@@ -120,6 +120,18 @@
 }
 
 .light {
+  /* Re-resolve the Tailwind colour aliases here, so a .light subtree works inside a dark page. */
+  --color-bg-base: var(--bg-base);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-card: var(--bg-card);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-sand: var(--accent-sand);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-custom: var(--border-custom);
+  --color-glow-custom: var(--glow-custom);
   /* Light Mode: Authentic Chai Paper & Deep Rich Brown (matching official logos #ecdcc6, #541b04, #c4915c) */
   --bg-base: #F8F2EA;        /* Creamy warm chai latte */
   --bg-elevated: #ECDCC6;    /* Exact brand paper beige from official SVG */
@@ -153,7 +165,8 @@ body {
   font-family: var(--font-body), var(--font-sans), sans-serif;
   line-height: 1.75;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would make html/body a scroll container and break position: sticky */
+  overflow-x: clip;
 }
 
 /* Custom Selection style */
@@ -213,4 +226,127 @@ html.lenis {
   background-image: 
     linear-gradient(to right, var(--border-custom) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border-custom) 1px, transparent 1px);
+}
+
+/* Hero surface. It is also the Vanta fallback (phones, reduced motion, before the WebGL chunk lands). */
+:root { --hero-bg: #110a06; --hero-grid: rgba(196, 145, 92, 0.1); }
+.light { --hero-bg: #ecdcc6; --hero-grid: rgba(84, 27, 4, 0.07); }
+.hero-paper {
+  background-color: var(--hero-bg);
+  background-image:
+    linear-gradient(to right, var(--hero-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Nav dropdown + sheet motion: same curve and duration scale as the rest of the site. */
+@keyframes nav-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes nav-out { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -6px); } }
+.nav-panel[data-state="open"] { animation: nav-in 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.nav-panel[data-state="closed"] { animation: nav-out 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes sheet-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes sheet-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+.sheet-panel[data-state="open"] { animation: sheet-in 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+.sheet-panel[data-state="closed"] { animation: sheet-out 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.sheet-overlay[data-state="open"] { animation: fade-in 360ms ease-out; }
+.sheet-overlay[data-state="closed"] { animation: fade-out 180ms ease-out; }
+
+/* Card border that follows the pointer: a 1px ring, masked out of a radial gradient. No glow, no fill. */
+.spot-border { position: relative; }
+.spot-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--accent-primary), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.spot-border:hover::before { opacity: 0.55; }
+@media (prefers-reduced-motion: reduce) { .spot-border::before { transition: none; } }
+
+/* Anchored sections clear the fixed header. */
+[id] { scroll-margin-top: 6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel, .sheet-panel, .sheet-overlay { animation: none !important; }
+}
+
+/* Buttons. Hover and press use `translate`/`scale`, so they compose with the magnetic link's transform. */
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+    height: 3rem; padding: 0 1.5rem; border: 1px solid transparent; border-radius: 12px;
+    font-size: 0.875rem; font-weight: 600; letter-spacing: -0.005em; line-height: 1; white-space: nowrap; cursor: pointer;
+    transition: translate 220ms cubic-bezier(0.22, 1, 0.36, 1), scale 160ms ease-out,
+      box-shadow 220ms ease, background-color 220ms ease, border-color 220ms ease, filter 220ms ease;
+  }
+  .btn:has(.btn-chip) { padding-right: 0.5rem; }
+  .btn:focus-visible, .icon-btn:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
+  .btn:active, .icon-btn:active { scale: 0.975; }
+
+  .btn-primary {
+    color: var(--bg-base);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent-primary) 86%, #fff), var(--accent-primary));
+    border-color: color-mix(in srgb, var(--accent-primary) 82%, #000);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 1px 2px rgb(0 0 0 / 0.24), 0 8px 16px -12px rgb(0 0 0 / 0.6);
+  }
+  .btn-secondary, .icon-btn {
+    color: var(--text-primary);
+    background-color: color-mix(in srgb, var(--text-primary) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 7%, transparent), 0 1px 2px rgb(0 0 0 / 0.16);
+  }
+  @media (hover: hover) {
+    .btn:hover { translate: 0 -1px; }
+    .btn-primary:hover { filter: brightness(1.06); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 2px 4px rgb(0 0 0 / 0.24), 0 16px 24px -16px rgb(0 0 0 / 0.7); }
+    .btn-secondary:hover, .icon-btn:hover { background-color: color-mix(in srgb, var(--text-primary) 8%, transparent); border-color: color-mix(in srgb, var(--text-primary) 26%, transparent); }
+    .btn:hover .btn-chip svg, .text-link:hover svg { translate: 2px -2px; }
+  }
+
+  /* The arrow sits in its own inset tile. */
+  .btn-chip { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; background: rgb(0 0 0 / 0.14); }
+  .btn-secondary .btn-chip { background: color-mix(in srgb, var(--text-primary) 9%, transparent); }
+  .btn-chip svg, .text-link svg { width: 1rem; height: 1rem; transition: translate 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+  .btn-sm { height: 2.5rem; padding: 0 1rem; border-radius: 10px; gap: 0.625rem; }
+  .btn-sm:has(.btn-chip) { padding-right: 0.375rem; }
+  .btn-sm .btn-chip { width: 1.75rem; height: 1.75rem; border-radius: 7px; }
+
+  .icon-btn { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 10px; color: var(--text-secondary); cursor: pointer; transition: background-color 220ms ease, border-color 220ms ease, scale 160ms ease-out; }
+
+  .text-link { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.875rem; font-weight: 600; white-space: nowrap; border-radius: 4px; }
+  .text-link:hover { color: var(--accent-primary); }
+  .text-link:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .btn:hover, .btn-chip svg, .text-link svg { transition: none; translate: none; } }
+
+/* Blog article body. */
+@layer components {
+  .article { color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.8; overflow-wrap: break-word; }
+  .article :is(p, ul, ol, pre, blockquote, table, img) { margin-block: 1.25rem; }
+  .article :is(h1, h2, h3, h4) { margin-block: 2.5rem 1rem; color: var(--text-primary); font-family: var(--font-editorial), serif; font-weight: 400; line-height: 1.2; }
+  .article h1 { font-size: 2.25rem; }
+  .article h2 { font-size: 2rem; }
+  .article h3 { font-size: 1.5rem; }
+  .article h4 { font-size: 1.25rem; }
+  .article ul { list-style: disc; padding-left: 1.5rem; }
+  .article ol { list-style: decimal; padding-left: 1.5rem; }
+  .article li { margin-block: 0.375rem; }
+  .article strong { color: var(--text-primary); }
+  .article a:not([class]) { color: var(--accent-primary); text-decoration: underline; text-underline-offset: 3px; }
+  .article blockquote { border-left: 3px solid var(--accent-primary); padding-left: 1rem; }
+  .article img { max-width: 100%; height: auto; border-radius: 12px; }
+  .article pre { overflow-x: auto; padding: 1rem; border-radius: 12px; font-size: 0.875rem; line-height: 1.6; }
+  .article :not(pre) > code { padding: 0.125rem 0.375rem; border-radius: 6px; background: var(--bg-elevated); color: var(--text-primary); font-size: 0.875em; }
+  .article table { display: block; overflow-x: auto; border-collapse: collapse; }
+  .article :is(th, td) { border: 1px solid var(--border-custom); padding: 0.5rem 0.75rem; text-align: left; }
+  .article .magic-highlight { color: var(--accent-primary); font-weight: 600; }
 }
