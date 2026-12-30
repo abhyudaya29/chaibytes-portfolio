@@ -18,7 +18,7 @@ const LOGOS: Record<string, { file: string; plate: string; size: [number, number
 // Names and links come from the previous TrustedClients section.
 const COMPANIES: { name: string; url: string | null; role: "Partner" | "Client" }[] = [
   { name: "SaptTech Labs", url: "https://sapttechlabs.com", role: "Partner" },
-  { name: "Arahasoft", url: "https://arahasoft.com", role: "Partner" },
+  { name: "Arahasoft", url: "https://arahasoft.in", role: "Partner" },
   ...CLIENT_SITES.map((c) => ({ name: c.name, url: c.url, role: "Client" as const })),
   { name: "Mind Magnificence", url: null, role: "Client" },
 ];
