@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Landscape phones. */
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));
+
 @theme {
   /* Fonts */
   --font-sans: var(--font-sans), sans-serif;
@@ -228,16 +231,12 @@ html.lenis {
     linear-gradient(to bottom, var(--border-custom) 1px, transparent 1px);
 }
 
-/* Hero surface. It is also the Vanta fallback (phones, reduced motion, before the WebGL chunk lands). */
-:root { --hero-bg: #110a06; --hero-grid: rgba(196, 145, 92, 0.1); }
-.light { --hero-bg: #ecdcc6; --hero-grid: rgba(84, 27, 4, 0.07); }
-.hero-paper {
-  background-color: var(--hero-bg);
-  background-image:
-    linear-gradient(to right, var(--hero-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--hero-grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
+/* Hero stage. Dark: low key, the cup against one warm pool in a roast-brown room.
+   Light: the same set in daylight, paper with a soft cream pool. */
+:root { --hero-pool-core: #c9a479; --hero-pool-mid: rgba(122, 72, 36, 0.55); --hero-edge: #1a0a03; }
+.light { --hero-pool-core: #fffdf9; --hero-pool-mid: rgba(236, 220, 198, 0.75); --hero-edge: #b98a5c; }
+.hero-stage { background-color: var(--bg-base); color: var(--text-primary); }
+.hero-pool { background: radial-gradient(closest-side, var(--hero-pool-core), var(--hero-pool-mid) 48%, transparent); }
 
 /* Nav dropdown + sheet motion: same curve and duration scale as the rest of the site. */
 @keyframes nav-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
